@@ -1,7 +1,8 @@
-import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'jest-axe'
+import { describe, it, expect } from 'vitest'
+
 import { Button } from './Button.js'
 
 describe('Button', () => {

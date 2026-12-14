@@ -1,8 +1,7 @@
-import * as React from 'react'
-import * as DialogPrimitive from '@radix-ui/react-dialog'
-import { XIcon } from '@orbit-ui/icons'
-
 import { cn } from '@orbit-ui/core'
+import { XIcon } from '@orbit-ui/icons'
+import * as DialogPrimitive from '@radix-ui/react-dialog'
+import * as React from 'react'
 
 const Dialog = DialogPrimitive.Root
 const DialogTrigger = DialogPrimitive.Trigger

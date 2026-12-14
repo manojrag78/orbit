@@ -1,8 +1,7 @@
-import * as React from 'react'
-import * as AccordionPrimitive from '@radix-ui/react-accordion'
-import { ChevronDownIcon } from '@orbit-ui/icons'
-
 import { cn } from '@orbit-ui/core'
+import { ChevronDownIcon } from '@orbit-ui/icons'
+import * as AccordionPrimitive from '@radix-ui/react-accordion'
+import * as React from 'react'
 
 const Accordion = AccordionPrimitive.Root
 

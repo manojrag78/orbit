@@ -1,4 +1,3 @@
-import type { Meta, StoryObj } from '@storybook/react'
 import {
   Dialog,
   DialogTrigger,
@@ -9,6 +8,8 @@ import {
   DialogFooter,
   Button,
 } from '@orbit-ui/react'
+
+import type { Meta, StoryObj } from '@storybook/react'
 
 const meta: Meta<typeof Dialog> = {
   title: 'Components/Dialog',

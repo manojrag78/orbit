@@ -1,8 +1,8 @@
-import * as React from 'react'
+import { cn } from '@orbit-ui/core'
+import { XIcon } from '@orbit-ui/icons'
 import * as ToastPrimitive from '@radix-ui/react-toast'
 import { cva, type VariantProps } from 'class-variance-authority'
-import { XIcon } from '@orbit-ui/icons'
-import { cn } from '@orbit-ui/core'
+import * as React from 'react'
 
 const ToastProvider = ToastPrimitive.Provider
 

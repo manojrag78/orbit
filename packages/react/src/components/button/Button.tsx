@@ -1,8 +1,7 @@
-import * as React from 'react'
+import { cn } from '@orbit-ui/core'
 import { Slot } from '@radix-ui/react-slot'
 import { cva, type VariantProps } from 'class-variance-authority'
-
-import { cn } from '@orbit-ui/core'
+import * as React from 'react'
 
 const buttonVariants = cva(
   [

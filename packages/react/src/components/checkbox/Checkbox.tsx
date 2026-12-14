@@ -1,8 +1,7 @@
-import * as React from 'react'
-import * as CheckboxPrimitive from '@radix-ui/react-checkbox'
-import { CheckIcon, MinusIcon } from '@orbit-ui/icons'
-
 import { cn } from '@orbit-ui/core'
+import { CheckIcon, MinusIcon } from '@orbit-ui/icons'
+import * as CheckboxPrimitive from '@radix-ui/react-checkbox'
+import * as React from 'react'
 
 export interface CheckboxProps extends React.ComponentPropsWithoutRef<
   typeof CheckboxPrimitive.Root

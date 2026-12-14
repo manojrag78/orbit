@@ -1,6 +1,6 @@
-import * as React from 'react'
-import * as PopoverPrimitive from '@radix-ui/react-popover'
 import { cn } from '@orbit-ui/core'
+import * as PopoverPrimitive from '@radix-ui/react-popover'
+import * as React from 'react'
 
 const Popover = PopoverPrimitive.Root
 const PopoverTrigger = PopoverPrimitive.Trigger

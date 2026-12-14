@@ -1,6 +1,6 @@
-import * as React from 'react'
-import { UploadIcon, XIcon } from '@orbit-ui/icons'
 import { cn, formatBytes } from '@orbit-ui/core'
+import { UploadIcon, XIcon } from '@orbit-ui/icons'
+import * as React from 'react'
 
 export interface FileUploadProps {
   accept?: string

@@ -1,9 +1,7 @@
 import type { ValidationAdapter, ValidationResult, FieldError } from './index.js'
 
 type ZodSchema = {
-  safeParseAsync(
-    data: unknown,
-  ): Promise<{
+  safeParseAsync(data: unknown): Promise<{
     success: boolean
     data?: unknown
     error?: { issues: Array<{ path: Array<string | number>; message: string }> }

@@ -1,6 +1,6 @@
-import * as React from 'react'
-import { ChevronRightIcon } from '@orbit-ui/icons'
 import { cn } from '@orbit-ui/core'
+import { ChevronRightIcon } from '@orbit-ui/icons'
+import * as React from 'react'
 
 const Breadcrumb = React.forwardRef<HTMLElement, React.ComponentPropsWithoutRef<'nav'>>(
   ({ className, ...props }, ref) => (

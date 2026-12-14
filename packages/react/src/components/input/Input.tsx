@@ -1,7 +1,6 @@
-import * as React from 'react'
-import { cva, type VariantProps } from 'class-variance-authority'
-
 import { cn } from '@orbit-ui/core'
+import { cva, type VariantProps } from 'class-variance-authority'
+import * as React from 'react'
 
 const inputVariants = cva(
   [

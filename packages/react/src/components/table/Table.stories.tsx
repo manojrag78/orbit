@@ -1,4 +1,3 @@
-import type { Meta, StoryObj } from '@storybook/react'
 import {
   Table,
   TableHeader,
@@ -8,6 +7,8 @@ import {
   TableCell,
   Badge,
 } from '@orbit-ui/react'
+
+import type { Meta, StoryObj } from '@storybook/react'
 
 const meta: Meta<typeof Table> = {
   title: 'Components/Table',

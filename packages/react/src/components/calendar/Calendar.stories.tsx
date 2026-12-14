@@ -1,6 +1,7 @@
-import * as React from 'react'
-import type { Meta, StoryObj } from '@storybook/react'
 import { Calendar, DatePicker } from '@orbit-ui/react'
+import * as React from 'react'
+
+import type { Meta, StoryObj } from '@storybook/react'
 
 const meta: Meta<typeof Calendar> = {
   title: 'Components/Calendar',
@@ -11,16 +12,20 @@ const meta: Meta<typeof Calendar> = {
 export default meta
 type Story = StoryObj<typeof meta>
 
+function DefaultDemo() {
+  const [date, setDate] = React.useState<Date | undefined>(new Date())
+  return <Calendar selected={date} onSelect={setDate} />
+}
+
+function PickerDemo() {
+  const [date, setDate] = React.useState<Date | undefined>()
+  return <DatePicker value={date} onChange={setDate} />
+}
+
 export const Default: Story = {
-  render: () => {
-    const [date, setDate] = React.useState<Date | undefined>(new Date())
-    return <Calendar selected={date} onSelect={setDate} />
-  },
+  render: () => <DefaultDemo />,
 }
 
 export const Picker: Story = {
-  render: () => {
-    const [date, setDate] = React.useState<Date | undefined>()
-    return <DatePicker value={date} onChange={setDate} />
-  },
+  render: () => <PickerDemo />,
 }

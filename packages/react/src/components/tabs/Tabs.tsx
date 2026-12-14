@@ -1,7 +1,6 @@
-import * as React from 'react'
-import * as TabsPrimitive from '@radix-ui/react-tabs'
-
 import { cn } from '@orbit-ui/core'
+import * as TabsPrimitive from '@radix-ui/react-tabs'
+import * as React from 'react'
 
 const Tabs = TabsPrimitive.Root
 

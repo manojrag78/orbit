@@ -1,5 +1,5 @@
-import * as React from 'react'
 import { cn } from '@orbit-ui/core'
+import * as React from 'react'
 
 const Table = React.forwardRef<HTMLTableElement, React.HTMLAttributes<HTMLTableElement>>(
   ({ className, ...props }, ref) => (

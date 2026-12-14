@@ -1,5 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react'
 import { Input, Label } from '@orbit-ui/react'
+
+import type { Meta, StoryObj } from '@storybook/react'
 
 const meta: Meta<typeof Input> = {
   title: 'Components/Input',

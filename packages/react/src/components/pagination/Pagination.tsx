@@ -1,6 +1,7 @@
-import * as React from 'react'
-import { ChevronLeftIcon, ChevronRightIcon } from '@orbit-ui/icons'
 import { cn } from '@orbit-ui/core'
+import { ChevronLeftIcon, ChevronRightIcon } from '@orbit-ui/icons'
+import * as React from 'react'
+
 import { buttonVariants } from '../button/Button.js'
 
 const Pagination = ({ className, ...props }: React.ComponentProps<'nav'>) => (

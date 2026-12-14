@@ -1,8 +1,7 @@
-import * as React from 'react'
-import * as SelectPrimitive from '@radix-ui/react-select'
-import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from '@orbit-ui/icons'
-
 import { cn } from '@orbit-ui/core'
+import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from '@orbit-ui/icons'
+import * as SelectPrimitive from '@radix-ui/react-select'
+import * as React from 'react'
 
 const Select = SelectPrimitive.Root
 const SelectGroup = SelectPrimitive.Group
