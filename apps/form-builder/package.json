@@ -1,0 +1,29 @@
+{
+  "name": "@orbit-ui/form-builder",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ORBIT Visual Form Builder — drag-and-drop schema designer and code generator",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@orbit-ui/core": "workspace:*",
+    "@orbit-ui/form-engine": "workspace:*",
+    "@orbit-ui/forms": "workspace:*",
+    "@orbit-ui/react": "workspace:*",
+    "@orbit-ui/themes": "workspace:*",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@orbit-ui/typescript-config": "workspace:*",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3"
+  }
+}

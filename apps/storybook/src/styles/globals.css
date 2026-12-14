@@ -1,4 +1,4 @@
-@import '../../../packages/themes/src/base.css';
+@import '@orbit-ui/themes/base.css';
 
 /* Storybook canvas overrides */
 .sb-show-main {

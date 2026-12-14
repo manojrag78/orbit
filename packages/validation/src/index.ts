@@ -36,6 +36,11 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const URL_REGEX = /^https?:\/\/.+/
 
 async function runRule(rule: NativeRule, value: unknown): Promise<string | null> {
+  const isEmpty = value === null || value === undefined || value === ''
+  if (isEmpty && rule.type !== 'required' && rule.type !== 'custom') {
+    return null
+  }
+
   switch (rule.type) {
     case 'required':
       if (value === null || value === undefined || value === '') {

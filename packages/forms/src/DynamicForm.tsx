@@ -47,6 +47,10 @@ export type DynamicFormProps = {
   disabled?: boolean
   /** Show a loading state on the submit button */
   loading?: boolean
+  /** Server-side validation errors keyed by field name */
+  serverErrors?: Record<string, string>
+  /** Callback fired when dirty state changes */
+  onDirtyChange?: (isDirty: boolean) => void
 }
 
 // ─── Default Field Renderers ─────────────────────────────────────────────────
@@ -234,6 +238,137 @@ function DefaultNumberField({ field, value, error, touched, onChange, onBlur }: 
   )
 }
 
+function DefaultRadioField({ field, value, error, touched, onChange }: FieldComponentProps) {
+  const f = field as Extract<FormField, { type: 'radio' }>
+  return (
+    <fieldset className="orbit-field orbit-field--radio">
+      {field.label && (
+        <legend className="orbit-label">
+          {field.label}
+          {field.validation?.required && <span aria-hidden="true" className="orbit-required"> *</span>}
+        </legend>
+      )}
+      <div className="orbit-radio-group">
+        {f.options.map((opt: FieldOption) => (
+          <label key={String(opt.value)} className="orbit-radio-label">
+            <input
+              type="radio"
+              name={field.name}
+              value={String(opt.value)}
+              checked={value === opt.value}
+              disabled={field.disabled || opt.disabled}
+              onChange={() => onChange(opt.value)}
+            />
+            <span>{opt.label}</span>
+          </label>
+        ))}
+      </div>
+      {touched && error && (
+        <p className="orbit-error" role="alert">{error}</p>
+      )}
+    </fieldset>
+  )
+}
+
+function DefaultCheckboxGroupField({ field, value, error, touched, onChange }: FieldComponentProps) {
+  const f = field as Extract<FormField, { type: 'checkbox-group' }>
+  const selected = Array.isArray(value) ? value : []
+  const toggleOption = (optVal: unknown) => {
+    const next = selected.includes(optVal)
+      ? selected.filter((v) => v !== optVal)
+      : [...selected, optVal]
+    onChange(next)
+  }
+  return (
+    <fieldset className="orbit-field orbit-field--checkbox-group">
+      {field.label && (
+        <legend className="orbit-label">
+          {field.label}
+          {field.validation?.required && <span aria-hidden="true" className="orbit-required"> *</span>}
+        </legend>
+      )}
+      <div className="orbit-checkbox-group">
+        {f.options.map((opt: FieldOption) => (
+          <label key={String(opt.value)} className="orbit-checkbox-label">
+            <input
+              type="checkbox"
+              name={`${field.name}[]`}
+              checked={selected.includes(opt.value)}
+              disabled={field.disabled || opt.disabled}
+              onChange={() => toggleOption(opt.value)}
+            />
+            <span>{opt.label}</span>
+          </label>
+        ))}
+      </div>
+      {touched && error && (
+        <p className="orbit-error" role="alert">{error}</p>
+      )}
+    </fieldset>
+  )
+}
+
+function DefaultDateField({ field, value, error, touched, onChange, onBlur }: FieldComponentProps) {
+  const f = field as Extract<FormField, { type: 'date' | 'time' }>
+  return (
+    <div className="orbit-field">
+      {field.label && (
+        <label htmlFor={field.name} className="orbit-label">
+          {field.label}
+          {field.validation?.required && <span aria-hidden="true" className="orbit-required"> *</span>}
+        </label>
+      )}
+      <input
+        id={field.name}
+        name={field.name}
+        type={f.type}
+        value={typeof value === 'string' ? value : ''}
+        min={f.min}
+        max={f.max}
+        disabled={field.disabled}
+        aria-invalid={touched && !!error}
+        onChange={(e) => onChange(e.target.value)}
+        onBlur={onBlur}
+        className="orbit-input"
+      />
+      {touched && error && (
+        <p id={`${field.name}-error`} className="orbit-error" role="alert">{error}</p>
+      )}
+    </div>
+  )
+}
+
+function DefaultFileField({ field, error, touched, onChange }: FieldComponentProps) {
+  const f = field as Extract<FormField, { type: 'file' }>
+  return (
+    <div className="orbit-field">
+      {field.label && (
+        <label htmlFor={field.name} className="orbit-label">
+          {field.label}
+          {field.validation?.required && <span aria-hidden="true" className="orbit-required"> *</span>}
+        </label>
+      )}
+      <input
+        id={field.name}
+        name={field.name}
+        type="file"
+        accept={f.accept}
+        multiple={f.multiple}
+        disabled={field.disabled}
+        aria-invalid={touched && !!error}
+        onChange={(e) => {
+          const files = Array.from(e.target.files ?? [])
+          onChange(f.multiple ? files : files[0] ?? null)
+        }}
+        className="orbit-input"
+      />
+      {touched && error && (
+        <p id={`${field.name}-error`} className="orbit-error" role="alert">{error}</p>
+      )}
+    </div>
+  )
+}
+
 // ─── Field Renderer ───────────────────────────────────────────────────────────
 
 function renderField(
@@ -267,8 +402,17 @@ function renderField(
       return <DefaultSelectField {...props} />
     case 'checkbox':
       return <DefaultCheckboxField {...props} />
+    case 'checkbox-group':
+      return <DefaultCheckboxGroupField {...props} />
+    case 'radio':
+      return <DefaultRadioField {...props} />
     case 'switch':
       return <DefaultSwitchField {...props} />
+    case 'date':
+    case 'time':
+      return <DefaultDateField {...props} />
+    case 'file':
+      return <DefaultFileField {...props} />
     case 'hidden':
       return (
         <input
@@ -310,23 +454,36 @@ export function DynamicForm({
   className,
   disabled = false,
   loading = false,
+  serverErrors,
+  onDirtyChange,
 }: DynamicFormProps) {
   const allFields = getAllFields(schema)
+  const isMultiStep = Boolean(schema.steps && schema.steps.length > 0)
+  const [currentStepIndex, setCurrentStepIndex] = useState(0)
 
-  const [values, setValues] = useState<Record<string, unknown>>(() => ({
+  const initialRef = useRef<Record<string, unknown>>({
     ...buildInitialValues(allFields),
     ...initialValues,
-  }))
+  })
+  const [values, setValues] = useState<Record<string, unknown>>(initialRef.current)
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [touched, setTouched] = useState<Record<string, boolean>>({})
   const [submitting, setSubmitting] = useState(false)
   const submitAttempted = useRef(false)
+
+  const currentStep = isMultiStep ? schema.steps![currentStepIndex] : undefined
+  const activeFields = currentStep ? currentStep.fields : allFields
+  const mergedErrors = serverErrors ? { ...errors, ...serverErrors } : errors
 
   const handleChange = useCallback(
     (name: string, value: unknown) => {
       setValues((prev) => {
         const next = { ...prev, [name]: value }
         onChange?.(name, value, next)
+        if (onDirtyChange) {
+          const isDirty = Object.keys(next).some((k) => next[k] !== initialRef.current[k])
+          onDirtyChange(isDirty)
+        }
         return next
       })
       // Clear error on change if already submitted
@@ -344,7 +501,7 @@ export function DynamicForm({
         }
       }
     },
-    [onChange, allFields, values],
+    [onChange, onDirtyChange, allFields, values],
   )
 
   const handleBlur = useCallback(
@@ -399,8 +556,24 @@ export function DynamicForm({
     [allFields, values, validationAdapter, schema, onSubmit],
   )
 
-  const visibleFields = getVisibleFields(allFields, values)
+  const handleNextStep = useCallback(async () => {
+    if (!currentStep) return
+    const stepVisible = getVisibleFields(currentStep.fields, values)
+    setTouched((prev) => ({
+      ...prev,
+      ...Object.fromEntries(stepVisible.map((f) => [f.name, true])),
+    }))
+    if (currentStep.validate !== false) {
+      const stepErrors = await validateAllFields(currentStep.fields, values)
+      setErrors((prev) => ({ ...prev, ...stepErrors }))
+      if (Object.keys(stepErrors).length > 0) return
+    }
+    setCurrentStepIndex((i) => Math.min(i + 1, (schema.steps?.length ?? 1) - 1))
+  }, [currentStep, values, schema.steps])
+
+  const visibleFields = getVisibleFields(activeFields, values)
   const isLoading = submitting || loading
+  const isLastStep = !isMultiStep || currentStepIndex === (schema.steps?.length ?? 1) - 1
 
   return (
     <form
@@ -414,14 +587,26 @@ export function DynamicForm({
         <p className="orbit-form-description">{schema.description}</p>
       )}
 
+      {isMultiStep && currentStep && (
+        <div className="orbit-form-step-header" data-step={currentStepIndex + 1}>
+          <span className="orbit-form-step-indicator">
+            Step {currentStepIndex + 1} of {schema.steps!.length}
+          </span>
+          <h3 className="orbit-form-step-title">{currentStep.title}</h3>
+          {currentStep.description && (
+            <p className="orbit-form-step-description">{currentStep.description}</p>
+          )}
+        </div>
+      )}
+
       <div className="orbit-form-fields">
         {visibleFields.map((field) =>
           React.cloneElement(
             renderField(
               field,
               values[field.name],
-              errors[field.name],
-              touched[field.name] ?? false,
+              mergedErrors[field.name],
+              touched[field.name] || Boolean(serverErrors?.[field.name]),
               (value) => handleChange(field.name, value),
               () => handleBlur(field.name, values[field.name]),
               customFields,
@@ -432,6 +617,16 @@ export function DynamicForm({
       </div>
 
       <div className="orbit-form-actions">
+        {isMultiStep && currentStepIndex > 0 && (
+          <button
+            type="button"
+            disabled={isLoading || disabled}
+            onClick={() => setCurrentStepIndex((i) => Math.max(0, i - 1))}
+            className="orbit-btn orbit-btn--secondary"
+          >
+            Previous
+          </button>
+        )}
         {schema.showReset && (
           <button
             type="button"
@@ -440,21 +635,34 @@ export function DynamicForm({
               setValues(buildInitialValues(allFields))
               setErrors({})
               setTouched({})
+              setCurrentStepIndex(0)
               submitAttempted.current = false
+              onDirtyChange?.(false)
             }}
             className="orbit-btn orbit-btn--secondary"
           >
             {schema.resetLabel ?? 'Reset'}
           </button>
         )}
-        <button
-          type="submit"
-          disabled={isLoading || disabled}
-          aria-busy={isLoading}
-          className="orbit-btn orbit-btn--primary"
-        >
-          {isLoading ? 'Submitting…' : (schema.submitLabel ?? 'Submit')}
-        </button>
+        {!isLastStep ? (
+          <button
+            type="button"
+            disabled={isLoading || disabled}
+            onClick={handleNextStep}
+            className="orbit-btn orbit-btn--primary"
+          >
+            Next
+          </button>
+        ) : (
+          <button
+            type="submit"
+            disabled={isLoading || disabled}
+            aria-busy={isLoading}
+            className="orbit-btn orbit-btn--primary"
+          >
+            {isLoading ? 'Submitting…' : (schema.submitLabel ?? 'Submit')}
+          </button>
+        )}
       </div>
     </form>
   )

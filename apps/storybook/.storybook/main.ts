@@ -2,9 +2,9 @@ import type { StorybookConfig } from '@storybook/react-vite'
 
 const config: StorybookConfig = {
   stories: [
-    '../../packages/react/src/**/*.stories.@(js|jsx|ts|tsx|mdx)',
-    '../../packages/forms/src/**/*.stories.@(js|jsx|ts|tsx|mdx)',
-    './src/**/*.stories.@(js|jsx|ts|tsx|mdx)',
+    '../../../packages/react/src/**/*.stories.@(js|jsx|ts|tsx|mdx)',
+    '../../../packages/forms/src/**/*.stories.@(js|jsx|ts|tsx|mdx)',
+    '../src/**/*.stories.@(js|jsx|ts|tsx|mdx)',
   ],
   addons: [
     '@storybook/addon-links',

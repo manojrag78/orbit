@@ -4,8 +4,8 @@
   "private": true,
   "description": "ORBIT Storybook — centralized component development and documentation",
   "scripts": {
-    "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build",
+    "storybook": "storybook dev -p 6006 --disable-telemetry",
+    "build-storybook": "storybook build --disable-telemetry",
     "test-storybook": "test-storybook"
   },
   "dependencies": {

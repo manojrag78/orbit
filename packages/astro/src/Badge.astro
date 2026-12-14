@@ -1,0 +1,21 @@
+---
+import { cn } from '@orbit-ui/core'
+
+interface Props {
+  variant?: 'default' | 'secondary' | 'destructive' | 'outline' | 'success'
+  class?: string
+}
+
+const { variant = 'default', class: className } = Astro.props
+const variantClasses: Record<string, string> = {
+  default: 'bg-primary text-primary-foreground',
+  secondary: 'bg-secondary text-secondary-foreground',
+  destructive: 'bg-destructive text-destructive-foreground',
+  outline: 'text-foreground border-border',
+  success: 'bg-success text-success-foreground',
+}
+---
+
+<span class={cn('inline-flex items-center rounded-full border border-transparent px-2.5 py-0.5 text-xs font-semibold', variantClasses[variant], className)}>
+  <slot />
+</span>

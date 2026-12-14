@@ -1,0 +1,17 @@
+---
+import { getButtonClasses, type AstroButtonVariant, type AstroButtonSize } from './index.js'
+
+interface Props {
+  variant?: AstroButtonVariant
+  size?: AstroButtonSize
+  type?: 'button' | 'submit' | 'reset'
+  disabled?: boolean
+  class?: string
+}
+
+const { variant = 'default', size = 'default', type = 'button', disabled = false, class: className } = Astro.props
+---
+
+<button type={type} disabled={disabled} class={getButtonClasses(variant, size, className)}>
+  <slot />
+</button>
