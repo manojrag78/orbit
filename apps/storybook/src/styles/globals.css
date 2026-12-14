@@ -1,5 +1,9 @@
 @import '@orbit-ui/themes/base.css';
 
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 /* Storybook canvas overrides */
 .sb-show-main {
   background-color: hsl(var(--background));
