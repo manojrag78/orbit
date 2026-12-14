@@ -1,0 +1,41 @@
+{
+  "name": "@orbit-ui/storybook",
+  "version": "0.0.0",
+  "private": true,
+  "description": "ORBIT Storybook — centralized component development and documentation",
+  "scripts": {
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "test-storybook": "test-storybook"
+  },
+  "dependencies": {
+    "@orbit-ui/react": "workspace:*",
+    "@orbit-ui/forms": "workspace:*",
+    "@orbit-ui/hooks": "workspace:*",
+    "@orbit-ui/tokens": "workspace:*",
+    "@orbit-ui/themes": "workspace:*"
+  },
+  "devDependencies": {
+    "@orbit-ui/tailwind-config": "workspace:*",
+    "@orbit-ui/typescript-config": "workspace:*",
+    "@storybook/addon-a11y": "^8.4.7",
+    "@storybook/addon-essentials": "^8.4.7",
+    "@storybook/addon-interactions": "^8.4.7",
+    "@storybook/addon-links": "^8.4.7",
+    "@storybook/addon-themes": "^8.4.7",
+    "@storybook/react": "^8.4.7",
+    "@storybook/react-vite": "^8.4.7",
+    "@storybook/test": "^8.4.7",
+    "@storybook/test-runner": "^0.21.0",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "storybook": "^8.4.7",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3"
+  }
+}

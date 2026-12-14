@@ -1,0 +1,11 @@
+{
+  "name": "@orbit-ui/prettier-config",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared Prettier configuration for ORBIT packages",
+  "main": "index.json",
+  "files": ["index.json"],
+  "peerDependencies": {
+    "prettier": "^3.0.0"
+  }
+}

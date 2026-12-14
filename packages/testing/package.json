@@ -1,0 +1,42 @@
+{
+  "name": "@orbit-ui/testing",
+  "version": "0.1.0",
+  "description": "ORBIT Testing utilities — shared test helpers, custom matchers, and accessibility testing",
+  "keywords": ["orbit", "testing", "accessibility", "rtl"],
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": ["dist"],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@testing-library/user-event": "^14.5.2",
+    "jest-axe": "^9.0.0"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "vitest": ">=2.0.0"
+  },
+  "devDependencies": {
+    "@orbit-ui/typescript-config": "workspace:*",
+    "@types/react": "^18.3.18",
+    "rimraf": "^6.0.1",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "@orbit-ui/form-engine",
+  "version": "0.1.0",
+  "description": "ORBIT Form Engine — schema parser, state manager, and field registry for dynamic forms",
+  "keywords": ["orbit", "form", "dynamic-form", "schema", "form-engine"],
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": ["dist"],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "@orbit-ui/core": "workspace:*",
+    "@orbit-ui/validation": "workspace:*"
+  },
+  "devDependencies": {
+    "@orbit-ui/typescript-config": "workspace:*",
+    "@vitest/coverage-v8": "^2.1.8",
+    "rimraf": "^6.0.1",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

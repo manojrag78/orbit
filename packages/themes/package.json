@@ -1,0 +1,36 @@
+{
+  "name": "@orbit-ui/themes",
+  "version": "0.1.0",
+  "description": "ORBIT Theme system — light, dark, and custom themes",
+  "keywords": ["orbit", "themes", "css-variables", "dark-mode"],
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./base.css": "./dist/base.css",
+    "./dark.css": "./dist/dark.css",
+    "./reset.css": "./dist/reset.css"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup && node scripts/copy-css.mjs",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "@orbit-ui/tokens": "workspace:*"
+  },
+  "devDependencies": {
+    "@orbit-ui/typescript-config": "workspace:*",
+    "rimraf": "^6.0.1",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2"
+  }
+}
