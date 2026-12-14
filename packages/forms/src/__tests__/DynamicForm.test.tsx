@@ -13,7 +13,12 @@ describe('DynamicForm', () => {
       title: 'Signup',
       fields: [
         { name: 'fullName', type: 'text', label: 'Full Name', validation: { required: true } },
-        { name: 'email', type: 'email', label: 'Email', validation: { required: true, email: true } },
+        {
+          name: 'email',
+          type: 'email',
+          label: 'Email',
+          validation: { required: true, email: true },
+        },
       ],
     }
 
@@ -37,7 +42,12 @@ describe('DynamicForm', () => {
     const onSubmit = vi.fn()
     const schema: FormSchema = {
       fields: [
-        { name: 'fullName', type: 'text', label: 'Full Name', validation: { required: 'Name required' } },
+        {
+          name: 'fullName',
+          type: 'text',
+          label: 'Full Name',
+          validation: { required: 'Name required' },
+        },
       ],
     }
 
@@ -98,13 +108,7 @@ describe('DynamicForm', () => {
       },
     }
 
-    render(
-      <DynamicForm
-        schema={schema}
-        validationAdapter={min4Adapter}
-        onSubmit={onSubmit}
-      />,
-    )
+    render(<DynamicForm schema={schema} validationAdapter={min4Adapter} onSubmit={onSubmit} />)
 
     await user.type(screen.getByLabelText(/username/i), 'abc')
     await user.click(screen.getByRole('button', { name: /submit/i }))
@@ -139,7 +143,14 @@ describe('DynamicForm', () => {
         {
           id: 'step-1',
           title: 'Account',
-          fields: [{ name: 'username', type: 'text', label: 'Username', validation: { required: 'Username required' } }],
+          fields: [
+            {
+              name: 'username',
+              type: 'text',
+              label: 'Username',
+              validation: { required: 'Username required' },
+            },
+          ],
         },
         {
           id: 'step-2',

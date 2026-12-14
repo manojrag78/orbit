@@ -2,7 +2,14 @@
   "name": "@orbit-ui/react",
   "version": "0.1.0",
   "description": "ORBIT React — accessible, themeable UI components for React",
-  "keywords": ["orbit", "react", "components", "ui", "accessible", "typescript"],
+  "keywords": [
+    "orbit",
+    "react",
+    "components",
+    "ui",
+    "accessible",
+    "typescript"
+  ],
   "license": "MIT",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -15,8 +22,12 @@
     },
     "./styles.css": "./dist/styles.css"
   },
-  "files": ["dist"],
-  "sideEffects": ["**/*.css"],
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",

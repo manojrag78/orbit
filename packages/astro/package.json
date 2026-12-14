@@ -2,7 +2,12 @@
   "name": "@orbit-ui/astro",
   "version": "0.1.0",
   "description": "ORBIT Astro — Astro component wrappers and integration helpers",
-  "keywords": ["orbit", "astro", "components", "ui"],
+  "keywords": [
+    "orbit",
+    "astro",
+    "components",
+    "ui"
+  ],
   "license": "MIT",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -17,7 +22,10 @@
     "./Card.astro": "./src/Card.astro",
     "./Badge.astro": "./src/Badge.astro"
   },
-  "files": ["dist", "src/*.astro"],
+  "files": [
+    "dist",
+    "src/*.astro"
+  ],
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",

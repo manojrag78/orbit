@@ -34,7 +34,8 @@ export type WithOptional<T, K extends keyof T> = Omit<T, K> & Partial<Pick<T, K>
 export type Size = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
 /** Common component variants */
-export type Variant = 'default' | 'primary' | 'secondary' | 'destructive' | 'ghost' | 'outline' | 'link'
+export type Variant =
+  'default' | 'primary' | 'secondary' | 'destructive' | 'ghost' | 'outline' | 'link'
 
 /** Status colors */
 export type Status = 'default' | 'success' | 'warning' | 'error' | 'info'

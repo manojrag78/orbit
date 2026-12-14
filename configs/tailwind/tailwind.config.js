@@ -98,7 +98,7 @@ module.exports = {
           '0%': { transform: 'translateX(8px)', opacity: '0' },
           '100%': { transform: 'translateX(0)', opacity: '1' },
         },
-        'spin': {
+        spin: {
           '0%': { transform: 'rotate(0deg)' },
           '100%': { transform: 'rotate(360deg)' },
         },
@@ -118,8 +118,8 @@ module.exports = {
         'pulse-ring': 'pulse-ring 1.5s ease-out infinite',
       },
       transitionDuration: {
-        '250': '250ms',
-        '350': '350ms',
+        250: '250ms',
+        350: '350ms',
       },
     },
   },

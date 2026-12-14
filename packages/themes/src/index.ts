@@ -20,10 +20,7 @@ export function getResolvedTheme(): 'light' | 'dark' {
 /**
  * Applies a theme to the document root
  */
-export function applyTheme(
-  theme: Theme,
-  config: ThemeConfig = {},
-): void {
+export function applyTheme(theme: Theme, config: ThemeConfig = {}): void {
   if (typeof document === 'undefined') return
 
   const { attribute = 'data-theme' } = config

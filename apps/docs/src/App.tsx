@@ -77,7 +77,13 @@ import { applyTheme } from '@orbit-ui/themes'
 
 type DocPage = {
   id: string
-  category: 'Getting Started' | 'Inputs & Controls' | 'Data Display' | 'Overlays' | 'Navigation' | 'Ecosystem'
+  category:
+    | 'Getting Started'
+    | 'Inputs & Controls'
+    | 'Data Display'
+    | 'Overlays'
+    | 'Navigation'
+    | 'Ecosystem'
   title: string
   description: string
   code: string
@@ -126,7 +132,8 @@ export function App() {
       id: 'getting-started',
       category: 'Getting Started',
       title: 'Getting Started',
-      description: 'Install ORBIT packages, import base theme styles, and start building accessible UIs.',
+      description:
+        'Install ORBIT packages, import base theme styles, and start building accessible UIs.',
       code: `# 1. Install core React components & themes
 npm install @orbit-ui/react @orbit-ui/themes
 
@@ -163,7 +170,9 @@ export function App() {
           </div>
           <div className="flex gap-3">
             <Button onClick={() => setActiveId('button')}>Explore Components</Button>
-            <Button variant="outline" onClick={() => setActiveId('dynamic-forms')}>Dynamic Forms</Button>
+            <Button variant="outline" onClick={() => setActiveId('dynamic-forms')}>
+              Dynamic Forms
+            </Button>
           </div>
         </div>
       ),
@@ -303,7 +312,9 @@ export function App() {
           <div className="flex flex-wrap gap-2">
             <Badge>Default</Badge>
             <Badge variant="secondary">Secondary</Badge>
-            <Badge variant="success" dot>Stable</Badge>
+            <Badge variant="success" dot>
+              Stable
+            </Badge>
             <Badge variant="warning">Beta</Badge>
             <Badge variant="destructive">Deprecated</Badge>
           </div>
@@ -334,12 +345,16 @@ export function App() {
             <TableRow>
               <TableCell className="font-medium">@orbit-ui/react</TableCell>
               <TableCell>0.1.0</TableCell>
-              <TableCell><Badge variant="success">Stable</Badge></TableCell>
+              <TableCell>
+                <Badge variant="success">Stable</Badge>
+              </TableCell>
             </TableRow>
             <TableRow>
               <TableCell className="font-medium">@orbit-ui/forms</TableCell>
               <TableCell>0.1.0</TableCell>
-              <TableCell><Badge variant="info">Ready</Badge></TableCell>
+              <TableCell>
+                <Badge variant="info">Ready</Badge>
+              </TableCell>
             </TableRow>
           </TableBody>
         </Table>
@@ -354,7 +369,9 @@ export function App() {
       render: () => (
         <div className="flex flex-wrap gap-3">
           <Dialog>
-            <DialogTrigger asChild><Button>Open Dialog</Button></DialogTrigger>
+            <DialogTrigger asChild>
+              <Button>Open Dialog</Button>
+            </DialogTrigger>
             <DialogContent>
               <DialogHeader>
                 <DialogTitle>ORBIT Dialog</DialogTitle>
@@ -368,7 +385,9 @@ export function App() {
           </Dialog>
 
           <Drawer>
-            <DrawerTrigger asChild><Button variant="outline">Open Drawer</Button></DrawerTrigger>
+            <DrawerTrigger asChild>
+              <Button variant="outline">Open Drawer</Button>
+            </DrawerTrigger>
             <DrawerContent>
               <DrawerHeader>
                 <DrawerTitle>ORBIT Drawer</DrawerTitle>
@@ -378,12 +397,16 @@ export function App() {
           </Drawer>
 
           <Popover>
-            <PopoverTrigger asChild><Button variant="secondary">Popover</Button></PopoverTrigger>
+            <PopoverTrigger asChild>
+              <Button variant="secondary">Popover</Button>
+            </PopoverTrigger>
             <PopoverContent>Contextual popover content.</PopoverContent>
           </Popover>
 
           <DropdownMenu>
-            <DropdownMenuTrigger asChild><Button variant="outline">Menu</Button></DropdownMenuTrigger>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline">Menu</Button>
+            </DropdownMenuTrigger>
             <DropdownMenuContent>
               <DropdownMenuLabel>Actions</DropdownMenuLabel>
               <DropdownMenuSeparator />
@@ -393,7 +416,9 @@ export function App() {
           </DropdownMenu>
 
           <Tooltip>
-            <TooltipTrigger asChild><Button variant="ghost">Hover Tooltip</Button></TooltipTrigger>
+            <TooltipTrigger asChild>
+              <Button variant="ghost">Hover Tooltip</Button>
+            </TooltipTrigger>
             <TooltipContent>Tooltip info</TooltipContent>
           </Tooltip>
         </div>
@@ -409,9 +434,13 @@ export function App() {
         <div className="space-y-6">
           <Breadcrumb>
             <BreadcrumbList>
-              <BreadcrumbItem><BreadcrumbLink href="#home">Home</BreadcrumbLink></BreadcrumbItem>
+              <BreadcrumbItem>
+                <BreadcrumbLink href="#home">Home</BreadcrumbLink>
+              </BreadcrumbItem>
               <BreadcrumbSeparator />
-              <BreadcrumbItem><BreadcrumbPage>Components</BreadcrumbPage></BreadcrumbItem>
+              <BreadcrumbItem>
+                <BreadcrumbPage>Components</BreadcrumbPage>
+              </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
 
@@ -433,10 +462,20 @@ export function App() {
 
           <Pagination>
             <PaginationContent>
-              <PaginationItem><PaginationPrevious href="#prev" /></PaginationItem>
-              <PaginationItem><PaginationLink href="#1" isActive>1</PaginationLink></PaginationItem>
-              <PaginationItem><PaginationLink href="#2">2</PaginationLink></PaginationItem>
-              <PaginationItem><PaginationNext href="#next" /></PaginationItem>
+              <PaginationItem>
+                <PaginationPrevious href="#prev" />
+              </PaginationItem>
+              <PaginationItem>
+                <PaginationLink href="#1" isActive>
+                  1
+                </PaginationLink>
+              </PaginationItem>
+              <PaginationItem>
+                <PaginationLink href="#2">2</PaginationLink>
+              </PaginationItem>
+              <PaginationItem>
+                <PaginationNext href="#next" />
+              </PaginationItem>
             </PaginationContent>
           </Pagination>
         </div>
@@ -446,7 +485,8 @@ export function App() {
       id: 'dynamic-forms',
       category: 'Ecosystem',
       title: 'Dynamic Forms & Form Builder',
-      description: 'Generate multi-step, conditional, validated forms from JSON or TypeScript schemas.',
+      description:
+        'Generate multi-step, conditional, validated forms from JSON or TypeScript schemas.',
       code: `import { DynamicForm } from '@orbit-ui/forms'
 import { zodAdapter } from '@orbit-ui/validation/zod'
 
@@ -464,7 +504,8 @@ import { zodAdapter } from '@orbit-ui/validation/zod'
           <CardHeader>
             <CardTitle className="text-base">Visual Form Builder</CardTitle>
             <CardDescription>
-              Run <code>pnpm --filter @orbit-ui/form-builder dev</code> (port 5174) to design schemas visually and export React code.
+              Run <code>pnpm --filter @orbit-ui/form-builder dev</code> (port 5174) to design
+              schemas visually and export React code.
             </CardDescription>
           </CardHeader>
           <CardFooter>
@@ -504,7 +545,9 @@ import { zodAdapter } from '@orbit-ui/validation/zod'
                 className="h-8 w-44 sm:w-60"
               />
               <div className="flex items-center gap-2">
-                <Label htmlFor="docs-theme" className="text-xs">Dark</Label>
+                <Label htmlFor="docs-theme" className="text-xs">
+                  Dark
+                </Label>
                 <Switch id="docs-theme" checked={dark} onCheckedChange={toggleTheme} />
               </div>
             </div>
@@ -547,13 +590,17 @@ import { zodAdapter } from '@orbit-ui/validation/zod'
           {/* Content */}
           <main className="p-6 sm:p-10">
             <div className="max-w-3xl">
-              <Badge variant="secondary" className="mb-2">{active.category}</Badge>
+              <Badge variant="secondary" className="mb-2">
+                {active.category}
+              </Badge>
               <h1 className="text-3xl font-bold tracking-tight">{active.title}</h1>
               <p className="mt-2 text-muted-foreground">{active.description}</p>
 
               <Card className="mt-6">
                 <CardHeader>
-                  <CardTitle className="text-sm font-medium text-muted-foreground">Preview</CardTitle>
+                  <CardTitle className="text-sm font-medium text-muted-foreground">
+                    Preview
+                  </CardTitle>
                 </CardHeader>
                 <CardContent>{active.render()}</CardContent>
               </Card>

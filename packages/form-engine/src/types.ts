@@ -27,7 +27,8 @@ export type FieldOption = {
   description?: string
 }
 
-export type ConditionOperator = 'eq' | 'neq' | 'gt' | 'lt' | 'gte' | 'lte' | 'includes' | 'not_includes' | 'empty' | 'not_empty'
+export type ConditionOperator =
+  'eq' | 'neq' | 'gt' | 'lt' | 'gte' | 'lte' | 'includes' | 'not_includes' | 'empty' | 'not_empty'
 
 export type Condition = {
   field: string
@@ -53,7 +54,10 @@ export type FieldValidation = {
   pattern?: string | { value: string; message: string }
   email?: boolean | string
   url?: boolean | string
-  custom?: (value: unknown, formValues: Record<string, unknown>) => string | null | undefined | Promise<string | null | undefined>
+  custom?: (
+    value: unknown,
+    formValues: Record<string, unknown>,
+  ) => string | null | undefined | Promise<string | null | undefined>
 }
 
 export type BaseField = {

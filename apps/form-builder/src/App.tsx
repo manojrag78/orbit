@@ -58,8 +58,20 @@ export function App() {
     title: 'Contact Form',
     description: 'Built with ORBIT Form Builder',
     fields: [
-      { name: 'fullName', type: 'text', label: 'Full Name', placeholder: 'Jane Doe', validation: { required: true } },
-      { name: 'email', type: 'email', label: 'Email', placeholder: 'jane@example.com', validation: { required: true, email: true } },
+      {
+        name: 'fullName',
+        type: 'text',
+        label: 'Full Name',
+        placeholder: 'Jane Doe',
+        validation: { required: true },
+      },
+      {
+        name: 'email',
+        type: 'email',
+        label: 'Email',
+        placeholder: 'jane@example.com',
+        validation: { required: true, email: true },
+      },
     ],
     submitLabel: 'Submit',
   })
@@ -116,7 +128,9 @@ export function App() {
     <div style={{ display: 'grid', gridTemplateColumns: '220px 1fr 280px', minHeight: '100vh' }}>
       {/* Left: Field Palette */}
       <aside style={{ borderRight: '1px solid hsl(var(--border))', padding: '1rem' }}>
-        <h2 style={{ fontSize: '1rem', fontWeight: 600, marginBottom: '0.75rem' }}>Field Palette</h2>
+        <h2 style={{ fontSize: '1rem', fontWeight: 600, marginBottom: '0.75rem' }}>
+          Field Palette
+        </h2>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
           {FIELD_PALETTE.map((item) => (
             <button
@@ -141,7 +155,15 @@ export function App() {
 
       {/* Center: Canvas & Preview */}
       <main style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-        <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
+        <header
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: '0.5rem',
+          }}
+        >
           <h1 style={{ fontSize: '1.25rem', fontWeight: 700 }}>ORBIT Form Builder</h1>
           <div style={{ display: 'flex', gap: '0.5rem' }}>
             {(['preview', 'json', 'ts', 'react'] as const).map((mode) => (
@@ -165,7 +187,10 @@ export function App() {
         </header>
 
         {/* Field List (Drag & Drop + Reorder) */}
-        <section aria-label="Form fields" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+        <section
+          aria-label="Form fields"
+          style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}
+        >
           {fields.map((field, idx) => (
             <div
               key={`${field.name}-${idx}`}
@@ -185,7 +210,10 @@ export function App() {
                 alignItems: 'center',
                 padding: '0.75rem',
                 borderRadius: 'var(--radius-md)',
-                border: selectedIndex === idx ? '2px solid hsl(var(--primary))' : '1px solid hsl(var(--border))',
+                border:
+                  selectedIndex === idx
+                    ? '2px solid hsl(var(--primary))'
+                    : '1px solid hsl(var(--border))',
                 cursor: 'pointer',
               }}
             >
@@ -194,9 +222,36 @@ export function App() {
                 <small style={{ color: 'hsl(var(--muted-foreground))' }}>({field.type})</small>
               </span>
               <div style={{ display: 'flex', gap: '0.25rem' }}>
-                <button type="button" onClick={(e) => { e.stopPropagation(); moveField(idx, idx - 1) }} aria-label="Move up">↑</button>
-                <button type="button" onClick={(e) => { e.stopPropagation(); moveField(idx, idx + 1) }} aria-label="Move down">↓</button>
-                <button type="button" onClick={(e) => { e.stopPropagation(); removeField(idx) }} aria-label="Remove field">✕</button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    moveField(idx, idx - 1)
+                  }}
+                  aria-label="Move up"
+                >
+                  ↑
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    moveField(idx, idx + 1)
+                  }}
+                  aria-label="Move down"
+                >
+                  ↓
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    removeField(idx)
+                  }}
+                  aria-label="Remove field"
+                >
+                  ✕
+                </button>
               </div>
             </div>
           ))}
@@ -215,10 +270,15 @@ export function App() {
           }}
         >
           {exportMode === 'preview' && (
-            <DynamicForm schema={schema} onSubmit={(data) => alert(JSON.stringify(data, null, 2))} />
+            <DynamicForm
+              schema={schema}
+              onSubmit={(data) => alert(JSON.stringify(data, null, 2))}
+            />
           )}
           {exportMode === 'json' && (
-            <pre style={{ overflow: 'auto', fontSize: '0.8rem' }}>{JSON.stringify(schema, null, 2)}</pre>
+            <pre style={{ overflow: 'auto', fontSize: '0.8rem' }}>
+              {JSON.stringify(schema, null, 2)}
+            </pre>
           )}
           {exportMode === 'ts' && (
             <pre style={{ overflow: 'auto', fontSize: '0.8rem' }}>
@@ -280,7 +340,9 @@ export function App() {
         )}
 
         <hr style={{ margin: '1.5rem 0', borderColor: 'hsl(var(--border))' }} />
-        <h3 style={{ fontSize: '0.875rem', fontWeight: 600, marginBottom: '0.5rem' }}>Import JSON Schema</h3>
+        <h3 style={{ fontSize: '0.875rem', fontWeight: 600, marginBottom: '0.5rem' }}>
+          Import JSON Schema
+        </h3>
         <textarea
           className="orbit-textarea"
           rows={4}

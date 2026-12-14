@@ -165,7 +165,9 @@ describe('ORBIT React Components', () => {
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
-        <Badge variant="success" dot>Active</Badge>
+        <Badge variant="success" dot>
+          Active
+        </Badge>
         <Progress value={60} label="Progress" showValue aria-label="Upload progress" />
         <Skeleton width={100} height={20} />
         <Table>
@@ -186,7 +188,9 @@ describe('ORBIT React Components', () => {
               <PaginationPrevious href="#prev" />
             </PaginationItem>
             <PaginationItem>
-              <PaginationLink href="#1" isActive>1</PaginationLink>
+              <PaginationLink href="#1" isActive>
+                1
+              </PaginationLink>
             </PaginationItem>
             <PaginationItem>
               <PaginationNext href="#next" />

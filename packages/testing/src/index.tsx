@@ -22,11 +22,7 @@ export function renderWithProviders(
   const { theme = 'light', ...renderOptions } = options
 
   function Wrapper({ children }: { children: React.ReactNode }) {
-    return (
-      <div data-theme={theme}>
-        {children}
-      </div>
-    )
+    return <div data-theme={theme}>{children}</div>
   }
 
   return render(ui, { wrapper: Wrapper, ...renderOptions })
@@ -43,7 +39,10 @@ export async function waitForA11y(container: Element) {
 /**
  * Keyboard navigation helper — tabs through elements
  */
-export async function tabThrough(user: ReturnType<typeof import('@testing-library/user-event').default.setup>, count: number) {
+export async function tabThrough(
+  user: ReturnType<typeof import('@testing-library/user-event').default.setup>,
+  count: number,
+) {
   for (let i = 0; i < count; i++) {
     await user.tab()
   }

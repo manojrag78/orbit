@@ -32,11 +32,7 @@ BreadcrumbItem.displayName = 'BreadcrumbItem'
 
 const BreadcrumbLink = React.forwardRef<HTMLAnchorElement, React.ComponentPropsWithoutRef<'a'>>(
   ({ className, ...props }, ref) => (
-    <a
-      ref={ref}
-      className={cn('transition-colors hover:text-foreground', className)}
-      {...props}
-    />
+    <a ref={ref} className={cn('transition-colors hover:text-foreground', className)} {...props} />
   ),
 )
 BreadcrumbLink.displayName = 'BreadcrumbLink'

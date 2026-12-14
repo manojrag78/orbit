@@ -141,79 +141,85 @@ describe('getVisibleFields', () => {
 
 describe('evaluateConditional', () => {
   it('evaluates eq operator correctly', () => {
-    expect(evaluateConditional(
-      { conditions: [{ field: 'x', operator: 'eq', value: 'a' }] },
-      { x: 'a' },
-    )).toBe(true)
+    expect(
+      evaluateConditional({ conditions: [{ field: 'x', operator: 'eq', value: 'a' }] }, { x: 'a' }),
+    ).toBe(true)
 
-    expect(evaluateConditional(
-      { conditions: [{ field: 'x', operator: 'eq', value: 'a' }] },
-      { x: 'b' },
-    )).toBe(false)
+    expect(
+      evaluateConditional({ conditions: [{ field: 'x', operator: 'eq', value: 'a' }] }, { x: 'b' }),
+    ).toBe(false)
   })
 
   it('evaluates neq operator', () => {
-    expect(evaluateConditional(
-      { conditions: [{ field: 'x', operator: 'neq', value: 'a' }] },
-      { x: 'b' },
-    )).toBe(true)
+    expect(
+      evaluateConditional(
+        { conditions: [{ field: 'x', operator: 'neq', value: 'a' }] },
+        { x: 'b' },
+      ),
+    ).toBe(true)
   })
 
   it('evaluates empty / not_empty operators', () => {
-    expect(evaluateConditional(
-      { conditions: [{ field: 'x', operator: 'empty' }] },
-      { x: '' },
-    )).toBe(true)
-    expect(evaluateConditional(
-      { conditions: [{ field: 'x', operator: 'not_empty' }] },
-      { x: 'value' },
-    )).toBe(true)
+    expect(
+      evaluateConditional({ conditions: [{ field: 'x', operator: 'empty' }] }, { x: '' }),
+    ).toBe(true)
+    expect(
+      evaluateConditional({ conditions: [{ field: 'x', operator: 'not_empty' }] }, { x: 'value' }),
+    ).toBe(true)
   })
 
   it('evaluates AND mode (default)', () => {
-    expect(evaluateConditional(
-      {
-        mode: 'and',
-        conditions: [
-          { field: 'a', operator: 'eq', value: '1' },
-          { field: 'b', operator: 'eq', value: '2' },
-        ],
-      },
-      { a: '1', b: '2' },
-    )).toBe(true)
+    expect(
+      evaluateConditional(
+        {
+          mode: 'and',
+          conditions: [
+            { field: 'a', operator: 'eq', value: '1' },
+            { field: 'b', operator: 'eq', value: '2' },
+          ],
+        },
+        { a: '1', b: '2' },
+      ),
+    ).toBe(true)
 
-    expect(evaluateConditional(
-      {
-        mode: 'and',
-        conditions: [
-          { field: 'a', operator: 'eq', value: '1' },
-          { field: 'b', operator: 'eq', value: '2' },
-        ],
-      },
-      { a: '1', b: 'x' },
-    )).toBe(false)
+    expect(
+      evaluateConditional(
+        {
+          mode: 'and',
+          conditions: [
+            { field: 'a', operator: 'eq', value: '1' },
+            { field: 'b', operator: 'eq', value: '2' },
+          ],
+        },
+        { a: '1', b: 'x' },
+      ),
+    ).toBe(false)
   })
 
   it('evaluates OR mode', () => {
-    expect(evaluateConditional(
-      {
-        mode: 'or',
-        conditions: [
-          { field: 'a', operator: 'eq', value: '1' },
-          { field: 'b', operator: 'eq', value: '2' },
-        ],
-      },
-      { a: 'x', b: '2' },
-    )).toBe(true)
+    expect(
+      evaluateConditional(
+        {
+          mode: 'or',
+          conditions: [
+            { field: 'a', operator: 'eq', value: '1' },
+            { field: 'b', operator: 'eq', value: '2' },
+          ],
+        },
+        { a: 'x', b: '2' },
+      ),
+    ).toBe(true)
   })
 
   it('evaluates hide action', () => {
-    expect(evaluateConditional(
-      {
-        action: 'hide',
-        conditions: [{ field: 'x', operator: 'eq', value: 'a' }],
-      },
-      { x: 'a' },
-    )).toBe(false) // condition matches but action is 'hide' → not visible
+    expect(
+      evaluateConditional(
+        {
+          action: 'hide',
+          conditions: [{ field: 'x', operator: 'eq', value: 'a' }],
+        },
+        { x: 'a' },
+      ),
+    ).toBe(false) // condition matches but action is 'hide' → not visible
   })
 })

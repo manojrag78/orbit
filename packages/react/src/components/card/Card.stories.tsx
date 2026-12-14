@@ -1,6 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react'
 
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@orbit-ui/react'
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+  CardFooter,
+} from '@orbit-ui/react'
 import { Button } from '@orbit-ui/react'
 
 const meta: Meta<typeof Card> = {

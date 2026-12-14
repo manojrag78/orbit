@@ -32,12 +32,16 @@ export const Default: Story = {
         <TableRow>
           <TableCell>@orbit-ui/react</TableCell>
           <TableCell>0.1.0</TableCell>
-          <TableCell><Badge variant="success">Stable</Badge></TableCell>
+          <TableCell>
+            <Badge variant="success">Stable</Badge>
+          </TableCell>
         </TableRow>
         <TableRow>
           <TableCell>@orbit-ui/forms</TableCell>
           <TableCell>0.1.0</TableCell>
-          <TableCell><Badge variant="info">Beta</Badge></TableCell>
+          <TableCell>
+            <Badge variant="info">Beta</Badge>
+          </TableCell>
         </TableRow>
       </TableBody>
     </Table>

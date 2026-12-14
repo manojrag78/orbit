@@ -1,8 +1,7 @@
 // Core validation types
 
 export type ValidationResult =
-  | { success: true; data: unknown }
-  | { success: false; errors: FieldError[] }
+  { success: true; data: unknown } | { success: false; errors: FieldError[] }
 
 export type FieldError = {
   field: string
@@ -26,7 +25,11 @@ export type NativeRule =
   | { type: 'pattern'; value: RegExp | string; message?: string }
   | { type: 'email'; message?: string }
   | { type: 'url'; message?: string }
-  | { type: 'custom'; fn: (value: unknown) => string | null | undefined | Promise<string | null | undefined>; message?: string }
+  | {
+      type: 'custom'
+      fn: (value: unknown) => string | null | undefined | Promise<string | null | undefined>
+      message?: string
+    }
 
 export type NativeFieldSchema = {
   rules?: NativeRule[]

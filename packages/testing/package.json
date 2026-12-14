@@ -2,7 +2,12 @@
   "name": "@orbit-ui/testing",
   "version": "0.1.0",
   "description": "ORBIT Testing utilities — shared test helpers, custom matchers, and accessibility testing",
-  "keywords": ["orbit", "testing", "accessibility", "rtl"],
+  "keywords": [
+    "orbit",
+    "testing",
+    "accessibility",
+    "rtl"
+  ],
   "license": "MIT",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -14,7 +19,9 @@
       "types": "./dist/index.d.ts"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "sideEffects": false,
   "scripts": {
     "build": "tsup",

@@ -39,7 +39,11 @@ describe('Button', () => {
   it('does not call onClick when disabled', async () => {
     const user = userEvent.setup()
     const handleClick = vi.fn()
-    render(<Button disabled onClick={handleClick}>Click</Button>)
+    render(
+      <Button disabled onClick={handleClick}>
+        Click
+      </Button>,
+    )
     await user.click(screen.getByRole('button'))
     expect(handleClick).not.toHaveBeenCalled()
   })
@@ -53,7 +57,10 @@ describe('Button', () => {
 
   it('renders leftIcon and rightIcon', () => {
     render(
-      <Button leftIcon={<span data-testid="left-icon" />} rightIcon={<span data-testid="right-icon" />}>
+      <Button
+        leftIcon={<span data-testid="left-icon" />}
+        rightIcon={<span data-testid="right-icon" />}
+      >
         Go
       </Button>,
     )

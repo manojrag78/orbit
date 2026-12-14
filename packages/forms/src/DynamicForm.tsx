@@ -23,10 +23,7 @@ export type FieldComponentProps = {
   onBlur: () => void
 }
 
-export type CustomFieldRegistry = Record<
-  string,
-  React.ComponentType<FieldComponentProps>
->
+export type CustomFieldRegistry = Record<string, React.ComponentType<FieldComponentProps>>
 
 export type DynamicFormProps = {
   /** Form schema defining fields and structure */
@@ -61,7 +58,12 @@ function DefaultTextField({ field, value, error, touched, onChange, onBlur }: Fi
       {field.label && (
         <label htmlFor={field.name} className="orbit-label">
           {field.label}
-          {field.validation?.required && <span aria-hidden="true" className="orbit-required"> *</span>}
+          {field.validation?.required && (
+            <span aria-hidden="true" className="orbit-required">
+              {' '}
+              *
+            </span>
+          )}
         </label>
       )}
       <input
@@ -73,7 +75,9 @@ function DefaultTextField({ field, value, error, touched, onChange, onBlur }: Fi
         disabled={field.disabled}
         readOnly={field.type !== 'custom' && 'readOnly' in field ? field.readOnly : undefined}
         aria-invalid={touched && !!error}
-        aria-describedby={error ? `${field.name}-error` : field.description ? `${field.name}-desc` : undefined}
+        aria-describedby={
+          error ? `${field.name}-error` : field.description ? `${field.name}-desc` : undefined
+        }
         onChange={(e) => onChange(e.target.value)}
         onBlur={onBlur}
         className="orbit-input"
@@ -92,14 +96,26 @@ function DefaultTextField({ field, value, error, touched, onChange, onBlur }: Fi
   )
 }
 
-function DefaultTextareaField({ field, value, error, touched, onChange, onBlur }: FieldComponentProps) {
+function DefaultTextareaField({
+  field,
+  value,
+  error,
+  touched,
+  onChange,
+  onBlur,
+}: FieldComponentProps) {
   const f = field as Extract<FormField, { type: 'textarea' }>
   return (
     <div className="orbit-field">
       {field.label && (
         <label htmlFor={field.name} className="orbit-label">
           {field.label}
-          {field.validation?.required && <span aria-hidden="true" className="orbit-required"> *</span>}
+          {field.validation?.required && (
+            <span aria-hidden="true" className="orbit-required">
+              {' '}
+              *
+            </span>
+          )}
         </label>
       )}
       <textarea
@@ -110,29 +126,47 @@ function DefaultTextareaField({ field, value, error, touched, onChange, onBlur }
         disabled={field.disabled}
         rows={f.rows ?? 4}
         aria-invalid={touched && !!error}
-        aria-describedby={error ? `${field.name}-error` : field.description ? `${field.name}-desc` : undefined}
+        aria-describedby={
+          error ? `${field.name}-error` : field.description ? `${field.name}-desc` : undefined
+        }
         onChange={(e) => onChange(e.target.value)}
         onBlur={onBlur}
         className="orbit-textarea"
       />
       {field.description && (
-        <p id={`${field.name}-desc`} className="orbit-description">{field.description}</p>
+        <p id={`${field.name}-desc`} className="orbit-description">
+          {field.description}
+        </p>
       )}
       {touched && error && (
-        <p id={`${field.name}-error`} className="orbit-error" role="alert">{error}</p>
+        <p id={`${field.name}-error`} className="orbit-error" role="alert">
+          {error}
+        </p>
       )}
     </div>
   )
 }
 
-function DefaultSelectField({ field, value, error, touched, onChange, onBlur }: FieldComponentProps) {
+function DefaultSelectField({
+  field,
+  value,
+  error,
+  touched,
+  onChange,
+  onBlur,
+}: FieldComponentProps) {
   const f = field as Extract<FormField, { type: 'select' }>
   return (
     <div className="orbit-field">
       {field.label && (
         <label htmlFor={field.name} className="orbit-label">
           {field.label}
-          {field.validation?.required && <span aria-hidden="true" className="orbit-required"> *</span>}
+          {field.validation?.required && (
+            <span aria-hidden="true" className="orbit-required">
+              {' '}
+              *
+            </span>
+          )}
         </label>
       )}
       <select
@@ -154,7 +188,9 @@ function DefaultSelectField({ field, value, error, touched, onChange, onBlur }: 
         ))}
       </select>
       {touched && error && (
-        <p id={`${field.name}-error`} className="orbit-error" role="alert">{error}</p>
+        <p id={`${field.name}-error`} className="orbit-error" role="alert">
+          {error}
+        </p>
       )}
     </div>
   )
@@ -177,7 +213,9 @@ function DefaultCheckboxField({ field, value, error, touched, onChange }: FieldC
         <span>{f.checkboxLabel ?? field.label}</span>
       </label>
       {touched && error && (
-        <p className="orbit-error" role="alert">{error}</p>
+        <p className="orbit-error" role="alert">
+          {error}
+        </p>
       )}
     </div>
   )
@@ -203,19 +241,33 @@ function DefaultSwitchField({ field, value, error, touched, onChange }: FieldCom
         <span>{f.switchLabel ?? field.label}</span>
       </label>
       {touched && error && (
-        <p className="orbit-error" role="alert">{error}</p>
+        <p className="orbit-error" role="alert">
+          {error}
+        </p>
       )}
     </div>
   )
 }
 
-function DefaultNumberField({ field, value, error, touched, onChange, onBlur }: FieldComponentProps) {
+function DefaultNumberField({
+  field,
+  value,
+  error,
+  touched,
+  onChange,
+  onBlur,
+}: FieldComponentProps) {
   return (
     <div className="orbit-field">
       {field.label && (
         <label htmlFor={field.name} className="orbit-label">
           {field.label}
-          {field.validation?.required && <span aria-hidden="true" className="orbit-required"> *</span>}
+          {field.validation?.required && (
+            <span aria-hidden="true" className="orbit-required">
+              {' '}
+              *
+            </span>
+          )}
         </label>
       )}
       <input
@@ -232,7 +284,9 @@ function DefaultNumberField({ field, value, error, touched, onChange, onBlur }: 
         className="orbit-input"
       />
       {touched && error && (
-        <p id={`${field.name}-error`} className="orbit-error" role="alert">{error}</p>
+        <p id={`${field.name}-error`} className="orbit-error" role="alert">
+          {error}
+        </p>
       )}
     </div>
   )
@@ -245,7 +299,12 @@ function DefaultRadioField({ field, value, error, touched, onChange }: FieldComp
       {field.label && (
         <legend className="orbit-label">
           {field.label}
-          {field.validation?.required && <span aria-hidden="true" className="orbit-required"> *</span>}
+          {field.validation?.required && (
+            <span aria-hidden="true" className="orbit-required">
+              {' '}
+              *
+            </span>
+          )}
         </legend>
       )}
       <div className="orbit-radio-group">
@@ -264,13 +323,21 @@ function DefaultRadioField({ field, value, error, touched, onChange }: FieldComp
         ))}
       </div>
       {touched && error && (
-        <p className="orbit-error" role="alert">{error}</p>
+        <p className="orbit-error" role="alert">
+          {error}
+        </p>
       )}
     </fieldset>
   )
 }
 
-function DefaultCheckboxGroupField({ field, value, error, touched, onChange }: FieldComponentProps) {
+function DefaultCheckboxGroupField({
+  field,
+  value,
+  error,
+  touched,
+  onChange,
+}: FieldComponentProps) {
   const f = field as Extract<FormField, { type: 'checkbox-group' }>
   const selected = Array.isArray(value) ? value : []
   const toggleOption = (optVal: unknown) => {
@@ -284,7 +351,12 @@ function DefaultCheckboxGroupField({ field, value, error, touched, onChange }: F
       {field.label && (
         <legend className="orbit-label">
           {field.label}
-          {field.validation?.required && <span aria-hidden="true" className="orbit-required"> *</span>}
+          {field.validation?.required && (
+            <span aria-hidden="true" className="orbit-required">
+              {' '}
+              *
+            </span>
+          )}
         </legend>
       )}
       <div className="orbit-checkbox-group">
@@ -302,7 +374,9 @@ function DefaultCheckboxGroupField({ field, value, error, touched, onChange }: F
         ))}
       </div>
       {touched && error && (
-        <p className="orbit-error" role="alert">{error}</p>
+        <p className="orbit-error" role="alert">
+          {error}
+        </p>
       )}
     </fieldset>
   )
@@ -315,7 +389,12 @@ function DefaultDateField({ field, value, error, touched, onChange, onBlur }: Fi
       {field.label && (
         <label htmlFor={field.name} className="orbit-label">
           {field.label}
-          {field.validation?.required && <span aria-hidden="true" className="orbit-required"> *</span>}
+          {field.validation?.required && (
+            <span aria-hidden="true" className="orbit-required">
+              {' '}
+              *
+            </span>
+          )}
         </label>
       )}
       <input
@@ -332,7 +411,9 @@ function DefaultDateField({ field, value, error, touched, onChange, onBlur }: Fi
         className="orbit-input"
       />
       {touched && error && (
-        <p id={`${field.name}-error`} className="orbit-error" role="alert">{error}</p>
+        <p id={`${field.name}-error`} className="orbit-error" role="alert">
+          {error}
+        </p>
       )}
     </div>
   )
@@ -345,7 +426,12 @@ function DefaultFileField({ field, error, touched, onChange }: FieldComponentPro
       {field.label && (
         <label htmlFor={field.name} className="orbit-label">
           {field.label}
-          {field.validation?.required && <span aria-hidden="true" className="orbit-required"> *</span>}
+          {field.validation?.required && (
+            <span aria-hidden="true" className="orbit-required">
+              {' '}
+              *
+            </span>
+          )}
         </label>
       )}
       <input
@@ -358,12 +444,14 @@ function DefaultFileField({ field, error, touched, onChange }: FieldComponentPro
         aria-invalid={touched && !!error}
         onChange={(e) => {
           const files = Array.from(e.target.files ?? [])
-          onChange(f.multiple ? files : files[0] ?? null)
+          onChange(f.multiple ? files : (files[0] ?? null))
         }}
         className="orbit-input"
       />
       {touched && error && (
-        <p id={`${field.name}-error`} className="orbit-error" role="alert">{error}</p>
+        <p id={`${field.name}-error`} className="orbit-error" role="alert">
+          {error}
+        </p>
       )}
     </div>
   )
@@ -576,16 +664,9 @@ export function DynamicForm({
   const isLastStep = !isMultiStep || currentStepIndex === (schema.steps?.length ?? 1) - 1
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className={className}
-      noValidate
-      aria-label={schema.title}
-    >
+    <form onSubmit={handleSubmit} className={className} noValidate aria-label={schema.title}>
       {schema.title && <h2 className="orbit-form-title">{schema.title}</h2>}
-      {schema.description && (
-        <p className="orbit-form-description">{schema.description}</p>
-      )}
+      {schema.description && <p className="orbit-form-description">{schema.description}</p>}
 
       {isMultiStep && currentStep && (
         <div className="orbit-form-step-header" data-step={currentStepIndex + 1}>

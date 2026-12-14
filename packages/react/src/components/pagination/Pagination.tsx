@@ -30,12 +30,7 @@ export interface PaginationLinkProps extends React.ComponentProps<'a'> {
   size?: 'sm' | 'default' | 'lg' | 'icon'
 }
 
-const PaginationLink = ({
-  className,
-  isActive,
-  size = 'icon',
-  ...props
-}: PaginationLinkProps) => (
+const PaginationLink = ({ className, isActive, size = 'icon', ...props }: PaginationLinkProps) => (
   <a
     aria-current={isActive ? 'page' : undefined}
     className={cn(

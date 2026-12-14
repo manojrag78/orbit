@@ -96,7 +96,12 @@ export type { TextareaProps } from './components/textarea/index.js'
 export { RadioGroup, RadioGroupItem } from './components/radio-group/index.js'
 
 // Popover
-export { Popover, PopoverTrigger, PopoverContent, PopoverAnchor } from './components/popover/index.js'
+export {
+  Popover,
+  PopoverTrigger,
+  PopoverContent,
+  PopoverAnchor,
+} from './components/popover/index.js'
 
 // Drawer
 export {

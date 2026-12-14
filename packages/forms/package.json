@@ -2,7 +2,13 @@
   "name": "@orbit-ui/forms",
   "version": "0.1.0",
   "description": "ORBIT Forms — DynamicForm React component for schema-driven form generation",
-  "keywords": ["orbit", "forms", "dynamic-form", "react", "schema"],
+  "keywords": [
+    "orbit",
+    "forms",
+    "dynamic-form",
+    "react",
+    "schema"
+  ],
   "license": "MIT",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -14,7 +20,9 @@
       "types": "./dist/index.d.ts"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "sideEffects": false,
   "scripts": {
     "build": "tsup",

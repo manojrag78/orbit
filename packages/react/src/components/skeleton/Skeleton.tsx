@@ -15,7 +15,14 @@ export interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement> {
   height?: string | number
 }
 
-function Skeleton({ className, variant = 'default', width, height, style, ...props }: SkeletonProps) {
+function Skeleton({
+  className,
+  variant = 'default',
+  width,
+  height,
+  style,
+  ...props
+}: SkeletonProps) {
   return (
     <div
       className={cn(

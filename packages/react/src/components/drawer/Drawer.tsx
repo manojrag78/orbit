@@ -23,8 +23,9 @@ const DrawerOverlay = React.forwardRef<
 ))
 DrawerOverlay.displayName = 'DrawerOverlay'
 
-export interface DrawerContentProps
-  extends React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> {
+export interface DrawerContentProps extends React.ComponentPropsWithoutRef<
+  typeof DialogPrimitive.Content
+> {
   side?: 'top' | 'right' | 'bottom' | 'left'
 }
 

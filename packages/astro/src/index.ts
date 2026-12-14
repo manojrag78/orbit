@@ -1,6 +1,7 @@
 import { cn } from '@orbit-ui/core'
 
-export type AstroButtonVariant = 'default' | 'secondary' | 'destructive' | 'outline' | 'ghost' | 'link'
+export type AstroButtonVariant =
+  'default' | 'secondary' | 'destructive' | 'outline' | 'ghost' | 'link'
 export type AstroButtonSize = 'sm' | 'default' | 'lg' | 'xl' | 'icon'
 
 export function getButtonClasses(

@@ -27,11 +27,22 @@ export function App() {
   }
 
   return (
-    <div style={{ maxWidth: 960, margin: '0 auto', padding: '2rem', fontFamily: 'var(--font-sans)' }}>
-      <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
+    <div
+      style={{ maxWidth: 960, margin: '0 auto', padding: '2rem', fontFamily: 'var(--font-sans)' }}
+    >
+      <header
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          marginBottom: '2rem',
+        }}
+      >
         <div>
           <h1 style={{ fontSize: '1.75rem', fontWeight: 700 }}>ORBIT Playground</h1>
-          <p style={{ color: 'hsl(var(--muted-foreground))' }}>Build beautifully. Ship confidently.</p>
+          <p style={{ color: 'hsl(var(--muted-foreground))' }}>
+            Build beautifully. Ship confidently.
+          </p>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
           <Label htmlFor="theme-switch">Dark Mode</Label>
@@ -53,7 +64,9 @@ export function App() {
               <CardDescription>Interactive variants and semantic badges</CardDescription>
             </CardHeader>
             <CardContent>
-              <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '1rem' }}>
+              <div
+                style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '1rem' }}
+              >
                 <Button>Primary</Button>
                 <Button variant="secondary">Secondary</Button>
                 <Button variant="outline">Outline</Button>
@@ -63,7 +76,9 @@ export function App() {
               </div>
               <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                 <Badge>Default</Badge>
-                <Badge variant="success" dot>Stable</Badge>
+                <Badge variant="success" dot>
+                  Stable
+                </Badge>
                 <Badge variant="warning">Beta</Badge>
                 <Badge variant="destructive">Deprecated</Badge>
               </div>
@@ -92,7 +107,9 @@ export function App() {
           <Card>
             <CardHeader>
               <CardTitle>ORBIT Ecosystem</CardTitle>
-              <CardDescription>Accessible, themeable, production-ready UI primitives</CardDescription>
+              <CardDescription>
+                Accessible, themeable, production-ready UI primitives
+              </CardDescription>
             </CardHeader>
             <CardContent>
               <p>All components support light & dark themes via CSS custom properties.</p>

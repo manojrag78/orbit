@@ -25,9 +25,19 @@ function evaluateCondition(condition: Condition, values: Record<string, unknown>
     case 'not_includes':
       return !Array.isArray(fieldValue) || !fieldValue.includes(value)
     case 'empty':
-      return fieldValue === null || fieldValue === undefined || fieldValue === '' || (Array.isArray(fieldValue) && fieldValue.length === 0)
+      return (
+        fieldValue === null ||
+        fieldValue === undefined ||
+        fieldValue === '' ||
+        (Array.isArray(fieldValue) && fieldValue.length === 0)
+      )
     case 'not_empty':
-      return fieldValue !== null && fieldValue !== undefined && fieldValue !== '' && (!Array.isArray(fieldValue) || fieldValue.length > 0)
+      return (
+        fieldValue !== null &&
+        fieldValue !== undefined &&
+        fieldValue !== '' &&
+        (!Array.isArray(fieldValue) || fieldValue.length > 0)
+      )
     default:
       return true
   }
@@ -41,10 +51,11 @@ export function evaluateConditional(
   values: Record<string, unknown>,
 ): boolean {
   const { mode = 'and', conditions, action = 'show' } = conditional
-  
-  const matches = mode === 'and'
-    ? conditions.every((c) => evaluateCondition(c, values))
-    : conditions.some((c) => evaluateCondition(c, values))
+
+  const matches =
+    mode === 'and'
+      ? conditions.every((c) => evaluateCondition(c, values))
+      : conditions.some((c) => evaluateCondition(c, values))
 
   // For 'show': show when condition matches; hide when it doesn't
   // For 'hide': hide when condition matches; show when it doesn't
@@ -110,7 +121,10 @@ export async function validateField(
 
   // Required
   if (validation.required) {
-    const isEmpty = value === null || value === undefined || value === '' ||
+    const isEmpty =
+      value === null ||
+      value === undefined ||
+      value === '' ||
       (Array.isArray(value) && value.length === 0)
     if (isEmpty) {
       return typeof validation.required === 'string'

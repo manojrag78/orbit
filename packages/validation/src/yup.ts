@@ -36,7 +36,11 @@ export function yupAdapter(schema: YupSchema): ValidationAdapter {
       }
     },
 
-    async validateField(_schema: unknown, field: string, value: unknown): Promise<FieldError | null> {
+    async validateField(
+      _schema: unknown,
+      field: string,
+      value: unknown,
+    ): Promise<FieldError | null> {
       try {
         await schema.validateAt(field, { [field]: value })
         return null

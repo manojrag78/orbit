@@ -1,12 +1,20 @@
 import type { ValidationAdapter, ValidationResult, FieldError } from './index.js'
 
 type ZodSchema = {
-  safeParseAsync(data: unknown): Promise<{ success: boolean; data?: unknown; error?: { issues: Array<{ path: Array<string | number>; message: string }> } }>
+  safeParseAsync(
+    data: unknown,
+  ): Promise<{
+    success: boolean
+    data?: unknown
+    error?: { issues: Array<{ path: Array<string | number>; message: string }> }
+  }>
   shape?: Record<string, ZodSchema>
   _def?: unknown
 }
 
-function zodErrorsToFieldErrors(error: { issues: Array<{ path: Array<string | number>; message: string }> }): FieldError[] {
+function zodErrorsToFieldErrors(error: {
+  issues: Array<{ path: Array<string | number>; message: string }>
+}): FieldError[] {
   return error.issues.map((issue) => ({
     field: issue.path.join('.') || '_form',
     message: issue.message,
@@ -36,7 +44,11 @@ export function zodAdapter(schema: ZodSchema): ValidationAdapter {
       }
     },
 
-    async validateField(_schema: unknown, field: string, value: unknown): Promise<FieldError | null> {
+    async validateField(
+      _schema: unknown,
+      field: string,
+      value: unknown,
+    ): Promise<FieldError | null> {
       if (!schema.shape?.[field]) return null
       const fieldSchema = schema.shape[field]
       const result = await fieldSchema.safeParseAsync(value)

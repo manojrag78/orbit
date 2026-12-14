@@ -2,7 +2,12 @@
   "name": "@orbit-ui/tokens",
   "version": "0.1.0",
   "description": "ORBIT Design Tokens — colors, spacing, typography, and more",
-  "keywords": ["orbit", "design-tokens", "css-variables", "tokens"],
+  "keywords": [
+    "orbit",
+    "design-tokens",
+    "css-variables",
+    "tokens"
+  ],
   "license": "MIT",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -21,7 +26,9 @@
       "types": "./dist/tokens.d.ts"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",

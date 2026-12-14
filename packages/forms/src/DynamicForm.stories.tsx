@@ -30,9 +30,27 @@ export const BasicForm: Story = {
       title: 'Contact Us',
       description: 'Fill out the form below and we will get back to you.',
       fields: [
-        { name: 'fullName', type: 'text', label: 'Full Name', placeholder: 'John Doe', validation: { required: true, minLength: 2 } },
-        { name: 'email', type: 'email', label: 'Email Address', placeholder: 'john@example.com', validation: { required: true, email: true } },
-        { name: 'message', type: 'textarea', label: 'Message', placeholder: 'Your message…', validation: { required: true, minLength: 10 } },
+        {
+          name: 'fullName',
+          type: 'text',
+          label: 'Full Name',
+          placeholder: 'John Doe',
+          validation: { required: true, minLength: 2 },
+        },
+        {
+          name: 'email',
+          type: 'email',
+          label: 'Email Address',
+          placeholder: 'john@example.com',
+          validation: { required: true, email: true },
+        },
+        {
+          name: 'message',
+          type: 'textarea',
+          label: 'Message',
+          placeholder: 'Your message…',
+          validation: { required: true, minLength: 10 },
+        },
       ],
       submitLabel: 'Send Message',
     },
@@ -83,27 +101,25 @@ export const WithSelectAndConditional: Story = {
 export const InteractionTest: Story = {
   args: {
     schema: {
-      fields: [
-        { name: 'name', type: 'text', label: 'Name', validation: { required: true } },
-      ],
+      fields: [{ name: 'name', type: 'text', label: 'Name', validation: { required: true } }],
       submitLabel: 'Submit',
     },
     onSubmit: () => {},
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    
+
     // Try to submit empty form — should show error
     const submitBtn = canvas.getByRole('button', { name: /submit/i })
     await userEvent.click(submitBtn)
-    
+
     const error = await canvas.findByRole('alert')
     await expect(error).toBeInTheDocument()
-    
+
     // Fill in the name field
     const nameInput = canvas.getByLabelText(/name/i)
     await userEvent.type(nameInput, 'John Doe')
-    
+
     // Error should clear
     await userEvent.click(submitBtn)
   },

@@ -14,10 +14,8 @@ const badgeVariants = cva(
         destructive:
           'border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80',
         outline: 'text-foreground',
-        success:
-          'border-transparent bg-success text-success-foreground hover:bg-success/80',
-        warning:
-          'border-transparent bg-warning text-warning-foreground hover:bg-warning/80',
+        success: 'border-transparent bg-success text-success-foreground hover:bg-success/80',
+        warning: 'border-transparent bg-warning text-warning-foreground hover:bg-warning/80',
         info: 'border-transparent bg-info text-info-foreground hover:bg-info/80',
       },
     },
@@ -28,8 +26,7 @@ const badgeVariants = cva(
 )
 
 export interface BadgeProps
-  extends React.HTMLAttributes<HTMLSpanElement>,
-    VariantProps<typeof badgeVariants> {
+  extends React.HTMLAttributes<HTMLSpanElement>, VariantProps<typeof badgeVariants> {
   /**
    * Optional dot indicator displayed before badge text
    */
@@ -39,12 +36,7 @@ export interface BadgeProps
 function Badge({ className, variant, dot = false, children, ...props }: BadgeProps) {
   return (
     <span className={cn(badgeVariants({ variant }), className)} {...props}>
-      {dot && (
-        <span
-          className="mr-1 h-1.5 w-1.5 rounded-full bg-current"
-          aria-hidden="true"
-        />
-      )}
+      {dot && <span className="mr-1 h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />}
       {children}
     </span>
   )

@@ -2,7 +2,13 @@
   "name": "@orbit-ui/validation",
   "version": "0.1.0",
   "description": "ORBIT Validation — modular adapters for Zod, Yup, Valibot, and native validation",
-  "keywords": ["orbit", "validation", "zod", "yup", "valibot"],
+  "keywords": [
+    "orbit",
+    "validation",
+    "zod",
+    "yup",
+    "valibot"
+  ],
   "license": "MIT",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -29,7 +35,9 @@
       "types": "./dist/valibot.d.ts"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "sideEffects": false,
   "scripts": {
     "build": "tsup",
@@ -45,9 +53,15 @@
     "zod": ">=3.0.0"
   },
   "peerDependenciesMeta": {
-    "zod": { "optional": true },
-    "yup": { "optional": true },
-    "valibot": { "optional": true }
+    "zod": {
+      "optional": true
+    },
+    "yup": {
+      "optional": true
+    },
+    "valibot": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@orbit-ui/typescript-config": "workspace:*",

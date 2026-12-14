@@ -9,7 +9,11 @@
     "./react": "./react.js",
     "./next": "./next.js"
   },
-  "files": ["index.js", "react.js", "next.js"],
+  "files": [
+    "index.js",
+    "react.js",
+    "next.js"
+  ],
   "dependencies": {
     "@typescript-eslint/eslint-plugin": "^8.17.0",
     "@typescript-eslint/parser": "^8.17.0",

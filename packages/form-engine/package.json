@@ -2,7 +2,13 @@
   "name": "@orbit-ui/form-engine",
   "version": "0.1.0",
   "description": "ORBIT Form Engine — schema parser, state manager, and field registry for dynamic forms",
-  "keywords": ["orbit", "form", "dynamic-form", "schema", "form-engine"],
+  "keywords": [
+    "orbit",
+    "form",
+    "dynamic-form",
+    "schema",
+    "form-engine"
+  ],
   "license": "MIT",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -14,7 +20,9 @@
       "types": "./dist/index.d.ts"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "sideEffects": false,
   "scripts": {
     "build": "tsup",

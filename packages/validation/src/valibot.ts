@@ -1,7 +1,10 @@
 import type { ValidationAdapter, ValidationResult, FieldError } from './index.js'
 
 type ValibotSchema = {
-  _run(dataset: { typed: boolean; value: unknown }, config: { abortEarly: boolean }): {
+  _run(
+    dataset: { typed: boolean; value: unknown },
+    config: { abortEarly: boolean },
+  ): {
     typed: boolean
     output?: unknown
     issues?: Array<{ path?: Array<{ key: string }>; message: string }>
@@ -32,13 +35,15 @@ export function valibotAdapter(schema: ValibotSchema): ValidationAdapter {
       return { success: false, errors }
     },
 
-    async validateField(_schema: unknown, field: string, value: unknown): Promise<FieldError | null> {
+    async validateField(
+      _schema: unknown,
+      field: string,
+      value: unknown,
+    ): Promise<FieldError | null> {
       // Valibot field-level validation — wrap in object and extract
       const result = schema._run({ typed: false, value: { [field]: value } }, { abortEarly: true })
       if (!result.issues || result.issues.length === 0) return null
-      const issue = result.issues.find(
-        (i) => i.path?.some((p) => p.key === field),
-      )
+      const issue = result.issues.find((i) => i.path?.some((p) => p.key === field))
       if (!issue) return null
       return { field, message: issue.message }
     },
