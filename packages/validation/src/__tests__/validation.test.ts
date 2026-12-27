@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+
 import { nativeAdapter } from '../index.js'
 
 describe('nativeAdapter', () => {

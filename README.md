@@ -87,13 +87,13 @@ export function ContactForm() {
 
 ### Prerequisites
 
-- Node.js ≥ 20
-- pnpm ≥ 9
+- Node.js >= 20
+- pnpm >= 9
 
 ### Setup
 
 ```bash
-git clone https://github.com/your-org/orbit.git
+git clone https://github.com/<your-org>/orbit.git
 cd orbit
 pnpm install
 pnpm build

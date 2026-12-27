@@ -1,7 +1,7 @@
 {
   "name": "@orbit-ui/astro",
   "version": "0.1.0",
-  "description": "ORBIT Astro — Astro component wrappers and integration helpers",
+  "description": "ORBIT Astro - Astro integration for ORBIT components",
   "keywords": [
     "orbit",
     "astro",
@@ -30,6 +30,7 @@
     "build": "tsup",
     "dev": "tsup --watch",
     "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
     "clean": "rimraf dist"
   },
   "dependencies": {

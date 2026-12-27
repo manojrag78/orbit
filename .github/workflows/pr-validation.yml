@@ -1,4 +1,4 @@
-name: PR Validation
+﻿name: PR Validation
 
 on:
   pull_request:
@@ -10,48 +10,16 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  setup:
-    name: Setup & Validate
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-
-      - name: Get pnpm store directory
-        id: pnpm-cache
-        run: echo "STORE_PATH=$(pnpm store path)" >> $GITHUB_OUTPUT
-
-      - name: Cache pnpm store
-        uses: actions/cache@v4
-        with:
-          path: ${{ steps.pnpm-cache.outputs.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Validate lockfile
-        run: pnpm install --frozen-lockfile --dry-run
-
   format:
     name: Format Check
     runs-on: ubuntu-latest
-    needs: setup
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: '20' }
       - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
       - run: pnpm install --frozen-lockfile
       - name: Check formatting
         run: pnpm format:check
@@ -59,12 +27,13 @@ jobs:
   lint:
     name: ESLint
     runs-on: ubuntu-latest
-    needs: setup
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: '20' }
       - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
       - run: pnpm install --frozen-lockfile
       - name: Run ESLint
         run: pnpm lint
@@ -72,12 +41,13 @@ jobs:
   typecheck:
     name: TypeScript
     runs-on: ubuntu-latest
-    needs: setup
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: '20' }
       - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
       - run: pnpm install --frozen-lockfile
       - name: Type check
         run: pnpm typecheck
@@ -85,22 +55,16 @@ jobs:
   test:
     name: Tests
     runs-on: ubuntu-latest
-    needs: setup
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: '20' }
       - uses: pnpm/action-setup@v4
-      - name: Get pnpm store directory
-        id: pnpm-cache
-        run: echo "STORE_PATH=$(pnpm store path)" >> $GITHUB_OUTPUT
-      - uses: actions/cache@v4
+      - uses: actions/setup-node@v4
         with:
-          path: ${{ steps.pnpm-cache.outputs.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
+          node-version: '20'
+          cache: 'pnpm'
       - run: pnpm install --frozen-lockfile
       - name: Run unit tests
-        run: pnpm test:unit
+        run: pnpm test
       - name: Upload coverage
         uses: actions/upload-artifact@v4
         if: always()
@@ -112,19 +76,13 @@ jobs:
   build:
     name: Build Packages
     runs-on: ubuntu-latest
-    needs: setup
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: '20' }
       - uses: pnpm/action-setup@v4
-      - name: Get pnpm store directory
-        id: pnpm-cache
-        run: echo "STORE_PATH=$(pnpm store path)" >> $GITHUB_OUTPUT
-      - uses: actions/cache@v4
+      - uses: actions/setup-node@v4
         with:
-          path: ${{ steps.pnpm-cache.outputs.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
+          node-version: '20'
+          cache: 'pnpm'
       - run: pnpm install --frozen-lockfile
       - name: Build all packages
         run: pnpm build
@@ -141,16 +99,11 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: '20' }
       - uses: pnpm/action-setup@v4
-      - name: Get pnpm store directory
-        id: pnpm-cache
-        run: echo "STORE_PATH=$(pnpm store path)" >> $GITHUB_OUTPUT
-      - uses: actions/cache@v4
+      - uses: actions/setup-node@v4
         with:
-          path: ${{ steps.pnpm-cache.outputs.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
+          node-version: '20'
+          cache: 'pnpm'
       - run: pnpm install --frozen-lockfile
       - name: Download build artifacts
         uses: actions/download-artifact@v4

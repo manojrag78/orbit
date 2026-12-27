@@ -1,7 +1,7 @@
 {
   "name": "@orbit-ui/validation",
   "version": "0.1.0",
-  "description": "ORBIT Validation — modular adapters for Zod, Yup, Valibot, and native validation",
+  "description": "ORBIT Validation - modular adapters for Zod, Yup, Valibot, and native validation",
   "keywords": [
     "orbit",
     "validation",
@@ -15,24 +15,24 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "import": "./dist/index.mjs",
-      "require": "./dist/index.js",
-      "types": "./dist/index.d.ts"
+      "require": "./dist/index.js"
     },
     "./zod": {
+      "types": "./dist/zod.d.ts",
       "import": "./dist/zod.mjs",
-      "require": "./dist/zod.js",
-      "types": "./dist/zod.d.ts"
+      "require": "./dist/zod.js"
     },
     "./yup": {
+      "types": "./dist/yup.d.ts",
       "import": "./dist/yup.mjs",
-      "require": "./dist/yup.js",
-      "types": "./dist/yup.d.ts"
+      "require": "./dist/yup.js"
     },
     "./valibot": {
+      "types": "./dist/valibot.d.ts",
       "import": "./dist/valibot.mjs",
-      "require": "./dist/valibot.js",
-      "types": "./dist/valibot.d.ts"
+      "require": "./dist/valibot.js"
     }
   },
   "files": [
@@ -44,7 +44,9 @@
     "dev": "tsup --watch",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
     "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
     "clean": "rimraf dist"
   },
   "peerDependencies": {

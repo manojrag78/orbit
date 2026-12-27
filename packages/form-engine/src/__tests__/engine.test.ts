@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+
 import {
   buildInitialValues,
   validateAllFields,
@@ -6,6 +7,7 @@ import {
   getVisibleFields,
   evaluateConditional,
 } from '../engine.js'
+
 import type { FormField } from '../types.js'
 
 const textField: FormField = {

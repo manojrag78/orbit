@@ -1,10 +1,11 @@
-import { describe, it, expect } from 'vitest'
-import { z } from 'zod'
-import * as yup from 'yup'
 import * as v from 'valibot'
-import { zodAdapter } from '../zod.js'
-import { yupAdapter } from '../yup.js'
+import { describe, it, expect } from 'vitest'
+import * as yup from 'yup'
+import { z } from 'zod'
+
 import { valibotAdapter } from '../valibot.js'
+import { yupAdapter } from '../yup.js'
+import { zodAdapter } from '../zod.js'
 
 describe('zodAdapter', () => {
   const schema = z.object({

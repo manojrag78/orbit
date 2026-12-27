@@ -2,12 +2,12 @@
   "name": "orbit",
   "version": "0.0.0",
   "private": true,
-  "description": "ORBIT — Build beautifully. Ship confidently.",
+  "description": "ORBIT - Build beautifully. Ship confidently.",
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
     "test": "turbo run test",
-    "test:unit": "turbo run test:unit",
+    "test:unit": "turbo run test",
     "test:e2e": "turbo run test:e2e",
     "lint": "turbo run lint",
     "lint:fix": "turbo run lint:fix",
@@ -38,7 +38,7 @@
     "node": ">=20.0.0",
     "pnpm": ">=9.0.0"
   },
-  "packageManager": "pnpm@12.23.0",
+  "packageManager": "pnpm@9.15.4",
   "lint-staged": {
     "*.{ts,tsx,js,jsx,mjs,cjs}": [
       "eslint --fix --max-warnings 0",

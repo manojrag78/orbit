@@ -4,8 +4,10 @@ export * from '@testing-library/user-event'
 export { axe, toHaveNoViolations } from 'jest-axe'
 
 // Custom render wrapper
-import React from 'react'
 import { render, type RenderOptions, type RenderResult } from '@testing-library/react'
+import React from 'react'
+
+import type { UserEvent } from '@testing-library/user-event'
 
 type OrbitRenderOptions = RenderOptions & {
   theme?: 'light' | 'dark'
@@ -37,12 +39,9 @@ export async function waitForA11y(container: Element) {
 }
 
 /**
- * Keyboard navigation helper — tabs through elements
+ * Keyboard navigation helper - tabs through elements
  */
-export async function tabThrough(
-  user: ReturnType<typeof import('@testing-library/user-event').default.setup>,
-  count: number,
-) {
+export async function tabThrough(user: UserEvent, count: number) {
   for (let i = 0; i < count; i++) {
     await user.tab()
   }

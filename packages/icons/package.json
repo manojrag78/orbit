@@ -1,7 +1,7 @@
 {
   "name": "@orbit-ui/icons",
   "version": "0.1.0",
-  "description": "ORBIT Icons — SVG icon system",
+  "description": "ORBIT Icons - SVG icon system",
   "keywords": [
     "orbit",
     "icons",
@@ -13,9 +13,9 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "import": "./dist/index.mjs",
-      "require": "./dist/index.js",
-      "types": "./dist/index.d.ts"
+      "require": "./dist/index.js"
     }
   },
   "files": [
@@ -26,6 +26,7 @@
     "build": "tsup",
     "dev": "tsup --watch",
     "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
     "clean": "rimraf dist"
   },
   "peerDependencies": {

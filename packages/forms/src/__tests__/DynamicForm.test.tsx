@@ -1,9 +1,11 @@
-import { describe, it, expect, vi } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import type { ValidationAdapter } from '@orbit-ui/validation'
-import type { FormSchema } from '@orbit-ui/form-engine'
+import { describe, it, expect, vi } from 'vitest'
+
 import { DynamicForm } from '../DynamicForm.js'
+
+import type { FormSchema } from '@orbit-ui/form-engine'
+import type { ValidationAdapter } from '@orbit-ui/validation'
 
 describe('DynamicForm', () => {
   it('renders fields from schema and submits valid data', async () => {

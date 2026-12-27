@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { ChevronRightIcon, PlusIcon, SearchIcon } from '@orbit-ui/icons'
 import {
   Button,
   Badge,
@@ -181,24 +182,103 @@ export function App() {
       id: 'button',
       category: 'Inputs & Controls',
       title: 'Button',
-      description: 'Interactive button with 6 variants, 5 sizes, loading state, and icon slots.',
+      description:
+        'Interactive button with 6 variants, 6 preset sizes, loading state, decorative icon slots, and accessible icon-only mode.',
       code: `import { Button } from '@orbit-ui/react'
+import { ChevronRightIcon, PlusIcon, SearchIcon } from '@orbit-ui/icons'
 
+// Variants
 <Button variant="default">Primary</Button>
 <Button variant="secondary">Secondary</Button>
 <Button variant="outline">Outline</Button>
 <Button variant="destructive">Destructive</Button>
 <Button variant="ghost">Ghost</Button>
-<Button loading>Saving…</Button>`,
+<Button variant="link">Link</Button>
+
+// Preset sizes: sm | default (md) | lg | xl | icon
+<Button size="sm">Small</Button>
+<Button size="lg">Large</Button>
+<Button size="xl">Extra Large</Button>
+
+// Decorative icons on either side
+<Button leftIcon={<PlusIcon />}>Create</Button>
+<Button variant="outline" rightIcon={<ChevronRightIcon />}>Next</Button>
+
+// Icon-only buttons need an accessible name
+<Button iconOnly aria-label="Add item" leftIcon={<PlusIcon />} />
+<Button iconOnly variant="outline" aria-label="Search" leftIcon={<SearchIcon />} />
+
+// Loading and composition
+<Button loading>Saving…</Button>
+<Button asChild variant="ghost"><a href="/docs">Docs</a></Button>`,
       render: () => (
-        <div className="flex flex-wrap items-center gap-3">
-          <Button>Primary</Button>
-          <Button variant="secondary">Secondary</Button>
-          <Button variant="outline">Outline</Button>
-          <Button variant="destructive">Destructive</Button>
-          <Button variant="ghost">Ghost</Button>
-          <Button variant="link">Link</Button>
-          <Button loading>Loading</Button>
+        <div className="space-y-5">
+          <div className="space-y-2">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Variants
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <Button>Primary</Button>
+              <Button variant="secondary">Secondary</Button>
+              <Button variant="outline">Outline</Button>
+              <Button variant="destructive">Destructive</Button>
+              <Button variant="ghost">Ghost</Button>
+              <Button variant="link">Link</Button>
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Preset sizes
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <Button size="sm">Small</Button>
+              <Button size="default">Default</Button>
+              <Button size="lg">Large</Button>
+              <Button size="xl">Extra Large</Button>
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              With icons
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <Button leftIcon={<PlusIcon />}>Create</Button>
+              <Button variant="secondary" rightIcon={<ChevronRightIcon />}>
+                Next
+              </Button>
+              <Button variant="outline" leftIcon={<SearchIcon />} rightIcon={<ChevronRightIcon />}>
+                Search
+              </Button>
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Icon only
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <Button iconOnly aria-label="Add item" leftIcon={<PlusIcon />} />
+              <Button iconOnly variant="outline" aria-label="Search" leftIcon={<SearchIcon />} />
+              <Button iconOnly variant="secondary" leftIcon={<PlusIcon />}>
+                Add
+              </Button>
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Loading & composition
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <Button loading>Saving…</Button>
+              <Button iconOnly loading aria-label="Refresh" leftIcon={<SearchIcon />} />
+              <Button asChild variant="ghost">
+                <a href="#button">Docs</a>
+              </Button>
+            </div>
+          </div>
         </div>
       ),
     },
@@ -531,7 +611,7 @@ import { zodAdapter } from '@orbit-ui/validation/zod'
         <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
           <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6">
             <div className="flex items-center gap-3">
-              <span className="text-lg font-bold tracking-tight">ORBIT</span>
+              <img src="/orbit_logo.png" alt="ORBIT logo" className="h-7 w-auto" />
               <Badge variant="success">v0.1.0</Badge>
               <span className="hidden text-xs text-muted-foreground sm:inline">
                 Build beautifully. Ship confidently.

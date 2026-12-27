@@ -1,7 +1,7 @@
 {
   "name": "@orbit-ui/tokens",
   "version": "0.1.0",
-  "description": "ORBIT Design Tokens — colors, spacing, typography, and more",
+  "description": "ORBIT Design Tokens - colors, spacing, typography, and more",
   "keywords": [
     "orbit",
     "design-tokens",
@@ -14,16 +14,16 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "import": "./dist/index.mjs",
-      "require": "./dist/index.js",
-      "types": "./dist/index.d.ts"
+      "require": "./dist/index.js"
     },
     "./css": "./dist/tokens.css",
     "./dark": "./dist/dark.css",
     "./js": {
+      "types": "./dist/tokens.d.ts",
       "import": "./dist/tokens.mjs",
-      "require": "./dist/tokens.js",
-      "types": "./dist/tokens.d.ts"
+      "require": "./dist/tokens.js"
     }
   },
   "files": [
@@ -33,6 +33,7 @@
     "build": "tsup",
     "dev": "tsup --watch",
     "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
     "clean": "rimraf dist"
   },
   "devDependencies": {

@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@orbit-ui/icons": "workspace:*",
     "@orbit-ui/react": "workspace:*",
     "@orbit-ui/themes": "workspace:*",
     "react": "^18.3.1",
