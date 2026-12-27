@@ -1,4 +1,9 @@
+import { createRequire } from 'node:module'
+import path from 'node:path'
+
 import type { StorybookConfig } from '@storybook/react-vite'
+
+const require = createRequire(import.meta.url)
 
 const config: StorybookConfig = {
   stories: [
@@ -26,6 +31,19 @@ const config: StorybookConfig = {
       shouldExtractLiteralValuesFromEnum: true,
       propFilter: (prop) => (prop.parent ? !/node_modules/.test(prop.parent.fileName) : true),
     },
+  },
+  async viteFinal(config) {
+    const storybookTestPath = path.dirname(require.resolve('@storybook/test/package.json'))
+    return {
+      ...config,
+      resolve: {
+        ...config.resolve,
+        alias: {
+          ...(config.resolve?.alias ?? {}),
+          '@storybook/test': storybookTestPath,
+        },
+      },
+    }
   },
 }
 
